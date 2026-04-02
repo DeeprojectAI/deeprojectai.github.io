@@ -1,33 +1,319 @@
+/* --- CSS 变量：统一品牌色调 --- */
+:root {
+  --primary: #0ea5e9;          /* 主色：深青蓝 */
+  --primary-deep: #0284c7;     /* 深色：用于渐变 */
+  --accent: #2dd4bf;           /* 强调色：青绿色 */
+  --bg: #010409;               /* 极深蓝黑背景 */
+  --bg-card: #0f172a;          /* 卡片背景 */
+  --text: #f1f5f9;             /* 高亮度文本 */
+  --text-dim: #94a3b8;         /* 低亮度文本 */
+  --border: rgba(255, 255, 255, 0.08); /* 极细边框 */
+}
+
+/* --- Base Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif; /* 使用 Inter 字体 */
+}
+
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    line-height: 1.6;
-    color: #222;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* --- Navigation --- */
+nav {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(15px); /* 背景模糊效果 */
+  -webkit-backdrop-filter: blur(15px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-dim);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--text);
+}
+
+/* --- Buttons --- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+  color: white;
+  padding: 0.8rem 1.8rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.4);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.8rem 1.8rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+/* --- Hero Section: 配合图片的调整 --- */
+.hero {
+  padding: 120px 0;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr; /* 移动端垂直排列 */
+  gap: 5rem;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .hero .container {
+      grid-template-columns: 1fr 1.1fr; /* 大屏幕左右排列，图片稍宽 */
   }
-  
-  .hero {
-    padding: 80px 20px;
-    text-align: center;
-    background: #f4f7fb;
-  }
-  
-  h1 {
-    margin-bottom: 10px;
-    font-size: 3rem;
-  }
-  
-  section {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 50px 20px;
-  }
-  
-  .btn {
-    display: inline-block;
-    margin-top: 16px;
-    padding: 12px 20px;
-    background: #111;
-    color: white;
-    text-decoration: none;
-    border-radius: 8px;
-  }
+}
+
+.tagline {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 3.8rem;
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+  margin-bottom: 1.5rem;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-dim);
+  margin-bottom: 3rem;
+  max-width: 600px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1.2rem;
+}
+
+/* --- 图片视觉效果更新 --- */
+.hero-image {
+  position: relative;
+  z-index: 10;
+}
+
+.hero-image img {
+  width: 100%;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8); /* 强烈的悬浮阴影 */
+}
+
+.image-shadow {
+  position: absolute;
+  bottom: -40px;
+  left: 10%;
+  width: 80%;
+  height: 80px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, transparent 70%); /* 蓝绿色柔和发光 */
+  filter: blur(20px);
+  z-index: -1;
+}
+
+/* --- Features Section --- */
+.features {
+  padding: 120px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 3rem;
+  letter-spacing: -1.5px;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  margin-bottom: 60px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  background: var(--bg-card);
+  padding: 3rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  transition: 0.4s ease;
+}
+
+.feature-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.feature-card i {
+  font-size: 1.8rem;
+  color: var(--accent);
+  margin-bottom: 2rem;
+  display: inline-block;
+}
+
+.feature-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.5px;
+}
+
+.feature-card p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* --- CTA Section --- */
+.cta {
+  padding: 100px 0;
+  text-align: center;
+  background: #030712;
+  border-top: 1px solid var(--border);
+}
+
+.cta h2 {
+  font-size: 3rem;
+  letter-spacing: -1.5px;
+  margin-bottom: 1rem;
+}
+
+.cta p {
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  margin-bottom: 3rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.email-form {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.email-form input {
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: white;
+  width: 350px;
+  font-size: 1rem;
+}
+
+.email-form input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* --- Footer --- */
+footer {
+  padding: 60px 0;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+/* 响应式微调 */
+@media (max-width: 768px) {
+  h1 { font-size: 2.8rem; }
+  .hero { padding: 80px 0; }
+  .container { padding: 0 1.5rem; }
+}
